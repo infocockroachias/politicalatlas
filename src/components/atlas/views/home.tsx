@@ -17,6 +17,24 @@ const TODAY_KEY = new Date().toISOString().slice(0, 10);
 
 const ACTIONS = [
   {
+    title: "Read the network",
+    body: "All entries drawn as one force-directed graph — every node an entry, every line a recorded relation. Drag, pan, zoom and filter by domain to see how power's ideas hang together.",
+    to: "graph",
+    cta: "Open the Graph Map",
+  },
+  {
+    title: "Tour the clusters",
+    body: "The collection as domain clusters: each entry ringed by connectivity, the most-cited members nearest each domain's centre. A fixed, legible map of the whole atlas.",
+    to: "clusters",
+    cta: "Open the Cluster Atlas",
+  },
+  {
+    title: "Travel in time",
+    body: "One slider across every dated moment the atlas records — choose a year and read each entry's own account of how the world stood then, from 1215 to the present.",
+    to: "timemachine",
+    cta: "Open the Time Machine",
+  },
+  {
     title: "Explore & connect",
     body: "Open any entry and follow it outward through everything it touches — the thinkers, the documents, the movements and the institutions it shaped. See what cites it in return.",
     to: "systems",

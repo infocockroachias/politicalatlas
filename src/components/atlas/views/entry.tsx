@@ -21,7 +21,6 @@ import {
   ViewLink,
   EmptyState,
 } from "../kit";
-import { IndiaModules } from "../india-modules";
 
 const KIND_GROUP: Record<string, string> = {
   country: "Systems & Mechanics",
@@ -116,7 +115,7 @@ export function EntryView({ id }: { id: string }) {
         <FactsSection e={e} sourceCount={sources.length} />
         {e.history && e.history.length > 0 && <PastYearSection e={e} />}
         <ConnectionsSection e={e} incoming={incoming} />
-        {e.id === "india" && <IndiaModules />}
+        <MapsPanel e={e} />
         {sources.length > 0 && (
           <SectionHeader id="sources" title="Sources" count={sources.length}>
             <div className="card-warm px-5 py-2">
@@ -136,12 +135,48 @@ function sectionIds(e: Entity): { label: string; id: string }[] {
   const ids: { label: string; id: string }[] = [{ label: "Facts", id: "facts" }];
   if (e.history?.length) ids.push({ label: "At a Past Year", id: "past-year" });
   ids.push({ label: "Connections", id: "connections" });
-  if (e.id === "india") {
-    ids.push({ label: "The Union in Depth", id: "in-depth" });
-  }
+  ids.push({ label: "On the Maps", id: "maps" });
   if (e.sources?.length) ids.push({ label: "Sources", id: "sources" });
   ids.push({ label: "Your Notes", id: "notes" });
   return ids;
+}
+
+// ─── On the Maps: cross-links into the atlas's three map views ─────────────
+
+function MapsPanel({ e }: { e: Entity }) {
+  const degree = (e.relations ?? []).length;
+  return (
+    <SectionHeader id="maps" title="On the Maps">
+      <div className="card-warm grid gap-4 p-5 sm:grid-cols-3">
+        <a href="#/graph" className="group rounded-xl border border-border p-4 transition-colors hover:border-brand/50 hover:bg-brand-soft/40">
+          <div className="eyebrow">Graph Map</div>
+          <p className="mt-1.5 text-[0.85rem] leading-relaxed text-muted-foreground">
+            See this entry among all{" "}
+            <span className="font-semibold text-foreground">{entities.length} nodes</span> of the network, sized
+            by connectivity ({degree} recorded connections here).
+          </p>
+          <span className="mt-2 inline-block text-[0.8rem] font-semibold text-brand group-hover:underline">Open the network →</span>
+        </a>
+        <a href="#/clusters" className="group rounded-xl border border-border p-4 transition-colors hover:border-brand/50 hover:bg-brand-soft/40">
+          <div className="eyebrow">Cluster Atlas</div>
+          <p className="mt-1.5 text-[0.85rem] leading-relaxed text-muted-foreground">
+            Find the entry inside its own domain cluster — the most-cited members ring each
+            domain's centre.
+          </p>
+          <span className="mt-2 inline-block text-[0.8rem] font-semibold text-brand group-hover:underline">Open the clusters →</span>
+        </a>
+        <a href="#/timemachine" className="group rounded-xl border border-border p-4 transition-colors hover:border-brand/50 hover:bg-brand-soft/40">
+          <div className="eyebrow">Time Machine</div>
+          <p className="mt-1.5 text-[0.85rem] leading-relaxed text-muted-foreground">
+            {e.history?.length
+              ? `This entry holds ${e.history.length} dated moment${e.history.length > 1 ? "s" : ""} (${e.history.map((h) => h.year).join(", ")}). Read them alongside every other entry's.`
+              : "Slide across every dated moment the atlas records, entry by entry."}
+          </p>
+          <span className="mt-2 inline-block text-[0.8rem] font-semibold text-brand group-hover:underline">Open the timeline →</span>
+        </a>
+      </div>
+    </SectionHeader>
+  );
 }
 
 function ContentsNav({ sections }: { sections: { label: string; id: string }[] }) {

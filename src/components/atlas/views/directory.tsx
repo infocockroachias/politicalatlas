@@ -240,7 +240,7 @@ export function CategoryView({ categoryId }: { categoryId: string }) {
                 <h3 className={`font-display text-[1rem] font-bold ${facet === f.key ? "text-brand" : ""}`}>
                   {facet === f.key ? `By ${f.label}` : f.label}
                 </h3>
-                <span className="pill mt-2">{rows.length} entries</span>
+                <span className="pill mt-2">{facetValues(cat.id, f.key).length} values</span>
               </button>
             ))}
             <button

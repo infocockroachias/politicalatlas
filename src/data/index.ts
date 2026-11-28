@@ -6,6 +6,7 @@ import { countriesWest } from "./countries-west";
 import { countriesIndia } from "./countries-india";
 import { ideologies } from "./ideologies";
 import { concepts } from "./concepts";
+import { conceptsB } from "./concepts-b";
 import { systems } from "./systems";
 import { mechanisms } from "./mechanisms";
 import { policies } from "./policies";
@@ -43,6 +44,7 @@ const groups: Entity[][] = [
   countriesWest,
   ideologies,
   concepts,
+  conceptsB,
   systems,
   mechanisms,
   policies,

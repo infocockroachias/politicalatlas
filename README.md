@@ -2,10 +2,12 @@
 
 **by Approaches to IAS** ([approachestoias.com](https://www.approachestoias.com)) · *for those who refused to quit.*
 
-A cross-referenced encyclopedia of government and political thought: **266 entries** across
+A cross-referenced encyclopedia of government and political thought: **270 entries** across
 **56 countries**, systems of government, political mechanisms, policies, ideologies, founding
 documents, concepts, events, movements, figures and institutions — every entry linked to what
 it touches, every claim sourced and tiered, every dispute named rather than smoothed over.
+**1,214 recorded relations** and **518 cross-links** join the collection into one navigable
+network, validated by a CI-style integrity script (`npx tsx scripts/check-registry.ts`).
 
 A **fully static Next.js frontend**: every fact lives in local TypeScript data tables —
 **no API calls, no backend, no database, no tracking**. Search, comparison, path-finding and
@@ -19,8 +21,9 @@ quizzes are computed in your browser.
 | --- | --- |
 | **Home** | Hero search, live stat tiles, domain browser, feature cards, a daily featured cross-section, and the rotating Open Question. |
 | **Explore** | Browse Domains · A to Z Index · All Systems (filterable directory of every entry) · Category pages with **Browse By** facets (world region, head of state, legislature, electoral system, freedom status, democracy band, founding era). |
-| **Countries** | A mega-dropdown selector in the header — 56 countries grouped by region, one click from anywhere. India is the flagship entry with deep modules: a 36-state/UT tile map (2024 Lok Sabha verdict and Nov-2026 assembly positions), the Lok Sabha election explorer (2014–2024), the party directory and the political timeline. |
-| **Entry pages** | Breadcrumbs, verification badges, attested facts with source superscripts, classification columns, **At a Past Year** time-travel for countries, outward + inward **Connections**, a Path Finder teaser, tiered **Sources**, and browser-local notes. |
+| **Signature maps** | **The Graph Map** — all 270 entries as one force-directed network drawn by a hand-written physics engine (zero dependencies): drag, pan, zoom, filter by domain, highlight by search · **The Cluster Atlas** — the same entries as eleven domain discs, each entry ringed outward by connectivity · **The Time Machine** — one slider across every dated moment the atlas records (1215–present), gathering each entry's own past-year account of the world. |
+| **Countries** | A mega-dropdown selector in the header — 56 countries grouped by region with type-to-find, one click from anywhere. India is the flagship, deepest entry: eight attested facts, seven dated snapshots (1947 → 2026) and a twelve-relation web. |
+| **Entry pages** | Breadcrumbs, verification badges, attested facts with source superscripts, classification columns, **At a Past Year** time-travel, outward + inward **Connections**, a Path Finder teaser, an **On the Maps** panel linking the entry into the three map views, tiered **Sources**, and browser-local notes. |
 | **Discover** | **Compare** any two entities side by side (shared values shaded) · **Path Finder** — the shortest chain of recorded relations between any two entries · **Trails** — eight argued routes through the collection with browser-kept progress · **Today** — the atlas calendar of national and constitutional days. |
 | **Interact** | Quizzes (10 scored quizzes, difficulty and length pickers, in-browser scoring) · Open Questions · Disputed Statements · Cases · Recent Corrections · Recently Added · Campaigns · Forum · Communities · Embed a Card. |
 | **About** | How This Atlas Works · Why Create an Account · News · FAQ · Subscribe · Newsletter Editions · Privacy · Terms · Copyright · Accessibility · Reviewers · Contact · Follow. |
@@ -66,16 +69,17 @@ vercel --prod
 All content lives in `src/data/`:
 
 - `countries-*.ts` — 56 country entries (six standard facts + classification extras + history snapshots)
-- `systems.ts`, `mechanisms.ts`, `policies.ts`, `ideologies.ts`, `concepts.ts`,
+- `systems.ts`, `mechanisms.ts`, `policies.ts`, `ideologies.ts`, `concepts.ts`, `concepts-b.ts`,
   `documents.ts`, `institutions.ts`, `figures-a.ts`, `figures-b.ts`, `events.ts`, `movements.ts`
 - `quizzes.ts`, `trails.ts`, `open-questions.ts`, `disputed.ts`, `cases.ts`, `corrections.ts`,
   `campaigns.ts`, `news.ts`, `newsletter.ts`, `communities.ts`, `forum.ts`, `calendar.ts`
 - `categories.ts` — the domain map; `types.ts` — the contract; `SPEC.md` — the authoring spec
 
-Run the validator after editing:
+Run the validators after editing:
 
 ```bash
-npx tsx scripts/validate-data.ts
+npx tsx scripts/check-registry.ts    # every [[link]] and relation target must resolve
+npx tsx scripts/validate-data.ts     # structure and field checks
 ```
 
 Charts, facets, the A–Z index, search results and the relation graph are all derived from

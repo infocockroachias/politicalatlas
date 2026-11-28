@@ -9,6 +9,9 @@ import { HomeView } from "@/components/atlas/views/home";
 import { DomainsView, AtoZView, AllSystemsView, CategoryView } from "@/components/atlas/views/directory";
 import { EntryView } from "@/components/atlas/views/entry";
 import { CompareView, ConnectionsView } from "@/components/atlas/views/tools";
+import { GraphView } from "@/components/atlas/views/graph";
+import { ClustersView } from "@/components/atlas/views/clusters";
+import { TimeMachineView } from "@/components/atlas/views/timemachine";
 import { TrailsView, TrailDetailView, TodayView, QuizzesView, QuizRunView } from "@/components/atlas/views/discover";
 import {
   OpenQuestionsView,
@@ -60,6 +63,9 @@ export default function Page() {
               {route.view === "entry" && <EntryView id={route.param ?? ""} />}
               {route.view === "compare" && <CompareView param={route.param} />}
               {route.view === "connections" && <ConnectionsView query={route.query} />}
+              {route.view === "graph" && <GraphView />}
+              {route.view === "clusters" && <ClustersView />}
+              {route.view === "timemachine" && <TimeMachineView />}
               {route.view === "trails" && <TrailsView />}
               {route.view === "trail" && <TrailDetailView id={route.param ?? ""} />}
               {route.view === "today" && <TodayView param={route.param} />}

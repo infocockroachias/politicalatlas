@@ -83,6 +83,9 @@ export function Nav() {
         { label: "Browse Domains", to: "domains" },
         { label: "A to Z Index", to: "atoz" },
         { label: "All Systems", to: "systems" },
+        { label: "Graph Map", to: "graph" },
+        { label: "Cluster Atlas", to: "clusters" },
+        { label: "Time Machine", to: "timemachine" },
       ],
     },
     {
